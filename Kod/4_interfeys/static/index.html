@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MahallaSeyf — mahalla ma'lumotlarini maxfiy tahlil qilish</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2'%3E%3Cpath d='M12 2.5l8 3.2v6.1c0 4.9-3.4 8.4-8 9.7-4.6-1.3-8-4.8-8-9.7V5.7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=2">
+<link rel="stylesheet" href="/static/mahalla.css?v=4">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo"><i data-i="logo" data-s="22"></i></div><div><b>MahallaSeyf</b><small>"Namuna" MFY · maxfiy tahlil</small></div></div>
+    <nav class="menu" id="menu">
+      <div class="msec">Ma'lumot</div>
+      <a data-p="0"><i data-i="upload"></i><span>Ro'yxatni yuklash<small>Excel / CSV</small></span></a>
+      <div class="msec">Tahlil</div>
+      <a data-p="1"><i data-i="grid"></i><span>Umumiy ko'rinish<small>Xulosalar va ko'rsatkichlar</small></span></a>
+      <a data-p="2"><i data-i="map"></i><span>Ko'chalar<small>Issiqlik xaritasi</small></span></a>
+      <a data-p="3"><i data-i="target"></i><span>Tavsiyalar<small>Ustuvor oilalar</small></span><em id="recCount">0</em></a>
+      <div class="msec">Rejalashtirish</div>
+      <a data-p="4"><i data-i="sliders"></i><span>Simulyator<small>Nima bo'ladi, agar...</small></span></a>
+      <a data-p="5"><i data-i="clipboard"></i><span>Ish rejasi<small>Kim, nima, qachon</small></span><em id="planCount">0</em></a>
+      <a data-p="6"><i data-i="printer"></i><span>Oylik hisobot<small>Chop etish uchun</small></span></a>
+      <div class="msec">Xavfsizlik va sifat</div>
+      <a data-p="7"><i data-i="shield"></i><span>Maxfiylik<small>Xavf, sintetik nusxa</small></span></a>
+      <a data-p="8"><i data-i="check"></i><span>Sinov rejimi<small>Tavsiyalarni baholash</small></span></a>
+      <a data-p="9"><i data-i="settings"></i><span>Sozlamalar<small>Qoidalar vaznlari</small></span></a>
+      <a data-p="10"><i data-i="book"></i><span>Yo'riqnoma<small>Qanday ishlaydi</small></span></a>
+    </nav>
+    <div class="auto-card">
+      <div class="row"><i data-i="lock"></i><b>Ma'lumot xavfsiz</b><span class="pulse"></span></div>
+      <p>Fayl faqat shu kompyuter xotirasida. Internetga va AI xizmatlariga hech narsa yuborilmaydi.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="ttl"><h1 id="title"></h1><p id="subtitle"></p></div>
+      <div class="top-r"><span class="status" id="fileChip"><span class="dot"></span>Fayl yuklanmagan</span></div>
+    </header>
+    <div class="banner hidden" id="sinovBanner"><i data-i="alert"></i><span><b>SINOV fayli:</b> ma'lumotlar sintetik (haqiqiy shaxslar emas) — faqat dasturni tekshirish uchun, loyiha ishida haqiqiy natija sifatida ishlatilmaydi.</span></div>
+
+    <section class="page" id="p0">
+      <div class="gen">
+        <div class="side">
+          <div class="card">
+            <h3 class="h-ic"><i data-i="database"></i>Xonadonlar ro'yxati</h3>
+            <div class="drop" id="drop"><div class="drop-ic"><i data-i="upload" data-s="26"></i></div><b>"Onlayn mahalla"dan olingan faylni tashlang</b><span>Excel (.xlsx) yoki CSV · bosib tanlash ham mumkin</span><input type="file" id="file" accept=".xlsx,.xls,.csv,.txt" hidden></div>
+            <div class="or"><span>yoki</span></div>
+            <button class="btn ghost wide" id="sampleBtn"><i data-i="table"></i>Sinov namunasi (sintetik, 600 xonadon)</button>
+          </div>
+          <div class="card">
+            <h3 class="h-ic"><i data-i="sliders"></i>Kambag'allik chegarasi</h3>
+            <label class="f">Kishi boshiga oylik daromad, so'm <b id="chegaraV"></b></label>
+            <input type="range" id="chegaraR" min="300000" max="1500000" step="10000" value="650000">
+            <input type="number" id="chegara" value="650000" step="10000">
+            <p class="hint"><i data-i="info" data-s="14"></i><span>Rasmiy qiymatni hokim yordamchisidan aniqlang. Qoidalar vaznlari "Sozlamalar" bo'limida.</span></p>
+            <button class="btn primary wide" id="go" disabled><i data-i="sparkles"></i>Tahlil qilish</button>
+          </div>
+        </div>
+        <div class="res" id="prev"></div>
+      </div>
+    </section>
+    <section class="page" id="p1"><div id="over" class="col16"></div></section>
+    <section class="page" id="p2"><div id="streets" class="col16"></div></section>
+    <section class="page" id="p3"><div id="recs" class="col16"></div></section>
+    <section class="page" id="p4"><div id="sim" class="col16"></div></section>
+    <section class="page" id="p5"><div id="plan" class="col16"></div></section>
+    <section class="page" id="p6"><div id="report" class="col16"></div></section>
+    <section class="page" id="p7"><div id="priv" class="col16"></div></section>
+    <section class="page" id="p8"><div id="test" class="col16"></div></section>
+    <section class="page" id="p9"><div id="settings" class="col16"></div></section>
+    <section class="page" id="p10">
+      <div class="card"><h3>Tizim qanday ishlaydi</h3><div class="flow" id="flow"></div></div>
+      <div class="g3">
+        <div class="card info"><span class="tip-ic"><i data-i="lock" data-s="20"></i></span><h3>Maxfiylik</h3>
+          <p>F.I.Sh., JSHSHIR, pasport, telefon va uy raqami avtomatik olib tashlanadi. Har bir oila <b>Oila-XXXXXX</b> psevdonimini oladi — u har oy o'zgarmaydi, chunki shu kompyuterdagi maxfiy kalit bilan hisoblanadi, lekin koddan ismni tiklab bo'lmaydi.</p>
+          <p>Ismni faqat shu kompyuterda ochish mumkin. Hisobotlarda 5 dan kichik sonlar yashiriladi.</p></div>
+        <div class="card info"><span class="tip-ic"><i data-i="target" data-s="20"></i></span><h3>Tavsiyalar</h3>
+          <p>Har bir oila uchun ochiq qoidalar bo'yicha ball hisoblanadi; qaysi belgi necha ball berganini oila kartasida ko'rasiz. Vaznlarni "Sozlamalar"da mahalla bilan kelishib o'zgartirish mumkin.</p>
+          <p>Tizim qaror qabul qilmaydi — yakuniy qarorni hokim yordamchisi qabul qiladi.</p></div>
+        <div class="card info"><span class="tip-ic"><i data-i="clipboard" data-s="20"></i></span><h3>Reja va hisobot</h3>
+          <p>Simulyator dastur ta'sirini oldindan baholaydi (dastlabki hisob). Ish rejasida mas'ul, muddat va holat yuritiladi. Oylik hisobot sahifasi bir bosishda chop etiladi yoki PDF ga saqlanadi.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal hidden" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="/static/icons.js?v=2"></script>
+<script src="/static/charts.js?v=2"></script>
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>
